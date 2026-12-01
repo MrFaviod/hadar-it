@@ -1,6 +1,6 @@
 # Development installation overlay.
 #
-#   RELEASE_MODE=dev ITSM_DEV_ADMIN_PASSWORD=... docker compose \
+#   RELEASE_MODE=dev docker compose \
 #     --env-file /dev/null -f compose.yaml -f deploy/compose.dev.yaml up -d
 #
 # The mode belongs to the Compose project name (itsm-dev), so the volumes below
@@ -30,9 +30,9 @@ x-dev-environment: &dev-environment
   # Loopback HTTP only. An exposed installation must not reuse this value.
   ITSM_AUTH_ORIGIN: ${ITSM_AUTH_ORIGIN:-http://localhost:18080}
   ITSM_AUTH_COOKIE_SECURE: "false"
-  # Password for the explicit dev administrator created by `prepare`.
-  # Supplied externally; never commit it and never reuse it outside dev.
-  ITSM_DEV_ADMIN_PASSWORD: ${ITSM_DEV_ADMIN_PASSWORD:?Set ITSM_DEV_ADMIN_PASSWORD for the dev administrator}
+  # Optional headless seed (INSTALL.md section 7): with a password `prepare`
+  # creates the dev account and the wizard stays off. Empty (the default) opens the wizard.
+  ITSM_DEV_ADMIN_PASSWORD: ${ITSM_DEV_ADMIN_PASSWORD:-}
 
 x-dev-volumes: &dev-volumes
   # The inherited app/tasks/attachments volumes are replaced on purpose: dev
@@ -59,6 +59,8 @@ services:
   # mounts that volume instead of the inherited task/attachment volumes.
   setup:
     environment:
+      # The dev database on dev-data is what the wizard offers.
+      ITSM_DATABASE_URL: sqlite:////data/dev/dev.db
       ITSM_TASK_STORAGE: sqlite
       ITSM_TASK_SQLITE_PATH: /data/dev/tasks/huey.db
       ITSM_ATTACHMENT_STORAGE_PATH: /data/dev/attachments

@@ -19,7 +19,7 @@ Run the gate with `python3 tests/onboarding_contract.py`. It reads `tests/onboar
 | `unclaimed` | Fresh installation; setup is enabled and a one-time claim credential exists. |
 | `claimed` | The operator consumed the claim; the setup session owns the installation. |
 | `ai_configured` | A provider endpoint, model and one tool call were verified before any database existed. |
-| `ai_deferred` | The operator chose manual continuation after an AI failure; the pending item stays visible at close (D1). |
+| `ai_deferred` | The operator chose manual continuation after an AI failure; the item stays visible at close as postponed and does not block finishing (D1). |
 | `storage_ready` | The application database is reachable, migrated and prepared. |
 | `owner_ready` | The first superadmin exists, created only through `bootstrap_superadmin`. |
 | `configuring` | Assisted configuration is in progress; required and postponable items are tracked separately. |

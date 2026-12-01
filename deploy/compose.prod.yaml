@@ -57,6 +57,8 @@ services:
 
   setup:
     environment:
+      # The wizard offers the production database instead of asking for a URL.
+      ITSM_DATABASE_URL: ${ITSM_DATABASE_URL:?Set ITSM_DATABASE_URL to the production database}
       # The claim endpoint compares Origin exactly. TLS terminates at the
       # proxy, so the container sees an http request and cannot derive the
       # public https origin from it: give the wizard the same exact origin

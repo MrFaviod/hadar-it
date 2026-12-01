@@ -145,8 +145,8 @@ not throttled. Values come from `ITSM_DEMO_*` settings:
 
 | Setting | Default | Effect |
 |---|---|---|
-| `ITSM_DEMO_RATE_LIMIT_PER_MINUTE` | 180 | Token-bucket refill for ordinary requests, per client key. |
-| `ITSM_DEMO_RATE_LIMIT_BURST` | 60 | Bucket capacity; the burst a client may spend at once. |
+| `ITSM_DEMO_RATE_LIMIT_PER_MINUTE` | 600 | Token-bucket refill for ordinary requests, per client key. Sized so an asset view, which costs about a dozen reads, does not throttle normal navigation. |
+| `ITSM_DEMO_RATE_LIMIT_BURST` | 240 | Bucket capacity; the burst a client may spend at once (about fifteen asset views). |
 | `ITSM_DEMO_LOGIN_RATE_PER_MINUTE` | 10 | Stricter bucket for `POST /auth/login`. |
 | `ITSM_DEMO_LOGIN_RATE_BURST` | 5 | Login burst capacity. |
 | `ITSM_DEMO_MAX_REQUEST_BODY_BYTES` | 1 MiB | Request body cap (`413 payload_too_large`). |

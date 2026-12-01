@@ -213,6 +213,9 @@ services:
     environment:
       RELEASE_MODE: ${RELEASE_MODE:?Set RELEASE_MODE to dev, prod or demo}
       ITSM_SETUP_STATE_DIR: /var/lib/itsm-setup
+      # The deployment's own database: the wizard offers it instead of
+      # asking for a URL. Same value and default as the API and worker.
+      ITSM_DATABASE_URL: ${ITSM_DATABASE_URL:-postgresql+psycopg://itsm:${ITSM_POSTGRES_PASSWORD:-}@postgres:5432/itsm}
       # The wizard is the only writer of the installation file; the API reads
       # the same path read-only once it starts.
       ITSM_INSTALLATION_CONFIG: /data/installation/installation.json

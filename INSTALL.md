@@ -74,7 +74,7 @@ The command prints the credential in this terminal once. It is never written to 
 Open **<http://127.0.0.1:18080>** and complete the wizard:
 
 1. **Claim**: paste the credential. The browser receives the setup session and owns this installation.
-2. **AI**: provider endpoint, model and key. This step needs the operator key ring `ITSM_AI_CREDENTIAL_KEYS`; without it the form reports the missing key instead of hiding the field. Choose defer to continue and keep AI as a visible pending item.
+2. **AI**: provider endpoint, model and key. This step needs the operator key ring `ITSM_AI_CREDENTIAL_KEYS`; without it the form reports the missing key instead of hiding the field. Choose defer to continue and keep AI as a postponed item that does not block finishing.
 3. **Storage**: check and apply the installation's database.
 4. **Owner**: choose the first Superadmin username and password. This is the account you will use.
 5. **Verify and complete**: the required checks run; completing disables the wizard's bootstrap mutations.
